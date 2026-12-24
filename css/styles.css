@@ -1,0 +1,10 @@
+/* Estilos generales */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+}
+
+@media print {
+  /* Reglas de impresión (se añadirán más adelante) */
+}
