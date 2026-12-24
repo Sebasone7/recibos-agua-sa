@@ -1,2 +1,17 @@
-# recibos-agua-sa
-# Tenemos los campos de Nombre, Cod medidor, fecha inicio, fecha fin, Cantidad gasto agua ultima fecha, cantidad gasto agua fecha actual, Cantidad consumida hasta la fecha, Valor metro cubico, valor metros consumidos, multa por no pago a tiempo
+# Recibos de Agua
+
+Generador local de recibos de agua a partir de un archivo Excel.
+
+## Cómo usarlo
+
+1. Abre `index.html` en tu navegador.
+2. Carga tu archivo Excel.
+3. Imprime o guarda como PDF.
+
+## Estructura
+
+- `index.html` — punto de entrada
+- `css/` — estilos
+- `js/` — lógica modular
+- `vendor/` — librerías locales (SheetJS)
+- `examples/` — archivos de ejemplo
