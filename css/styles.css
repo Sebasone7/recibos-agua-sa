@@ -1,10 +1,206 @@
-/* Estilos generales */
-body {
-  font-family: Arial, sans-serif;
+* { box-sizing: border-box; }
+
+html, body {
   margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f5f7;
+  color: #111;
   padding: 16px;
 }
 
+/* ---------- Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.toolbar h1 {
+  font-size: 16px;
+  margin: 0 16px 0 0;
+}
+
+.toolbar button,
+.toolbar .file-btn {
+  background: #0b6bcb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.toolbar button:hover:not(:disabled),
+.toolbar .file-btn:hover {
+  background: #095aa8;
+}
+
+.toolbar button:disabled {
+  background: #9bb8d6;
+  cursor: not-allowed;
+}
+
+.toolbar .file-btn input {
+  display: none;
+}
+
+.toolbar .status {
+  font-size: 13px;
+  color: #444;
+}
+
+/* ---------- Recibos ---------- */
+.receipts {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.receipt {
+  width: 180mm;
+  min-height: 122mm;
+  margin: 12px auto;
+  padding: 12px 16px;
+  border: 1px solid #222;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12px;
+  page-break-after: always;
+  break-after: page;
+}
+
+.receipt:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.r-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid #222;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.r-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.r-num {
+  font-size: 11px;
+  color: #555;
+}
+
+.r-name {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.r-name span {
+  color: #555;
+  font-size: 11px;
+  display: block;
+}
+
+.r-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+
+.r-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #bbb;
+  padding: 3px 0;
+}
+
+.r-item .k {
+  color: #555;
+}
+
+.r-item .v {
+  font-weight: 600;
+  text-align: right;
+}
+
+.r-total {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: #eef4fb;
+  border: 1px solid #0b6bcb;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Impresión: 2 recibos por hoja A4, con separación ---------- */
 @media print {
-  /* Reglas de impresión (se añadirán más adelante) */
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .receipts {
+    max-width: none;
+  }
+
+  .receipt {
+    width: 180mm;
+    min-height: 118mm;
+    margin: 0 auto 15mm auto;   /* 15mm de espacio debajo del recibo */
+    padding: 10px 16px;
+    font-size: 12px;
+    border-radius: 8px;
+    box-shadow: none;
+
+    page-break-after: auto;
+    break-after: auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* El recibo que cierra cada hoja: sin margen inferior y con salto de página */
+  .receipt:nth-child(2n) {
+    margin-bottom: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* El último recibo nunca fuerza salto ni deja hueco al final */
+  .receipt:last-child {
+    margin-bottom: 0;
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @page {
+    size: A4;
+    margin: 6mm 10mm;
+  }
 }

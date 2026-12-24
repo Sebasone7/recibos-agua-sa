@@ -2,12 +2,33 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recibos de Agua</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <h1>Recibos de Agua</h1>
-  <p>Cargando…</p>
+  <header class="toolbar no-print">
+    <h1>Recibos de Agua</h1>
+    <label class="file-btn">
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+      <span>Seleccionar Excel</span>
+    </label>
+    <button id="printBtn" disabled>Imprimir todos</button>
+    <span class="status" id="status">Cargue su archivo Excel para empezar.</span>
+  </header>
+
+  <main id="receiptsContainer" class="receipts"></main>
+
+  <!-- 1) Librería externa local (SheetJS) -->
+  <script src="vendor/xlsx.full.min.js"></script>
+
+  <!-- 2) Módulos propios (el orden importa) -->
+  <script src="js/utils.js"></script>
+  <script src="js/excelReader.js"></script>
+  <script src="js/receiptRenderer.js"></script>
+  <script src="js/printer.js"></script>
+
+  <!-- 3) Orquestador (siempre al final) -->
   <script src="js/app.js"></script>
 </body>
 </html>
