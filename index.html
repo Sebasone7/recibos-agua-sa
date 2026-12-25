@@ -3,19 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recibos de Agua</title>
+  <title>Recibos de Agua - ACUEDUCTO Y ALCANTARILLADO SAN ANTONIO DE ARANDA</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="toolbar no-print">
-    <h1>Recibos de Agua</h1>
+    <h1><p class="texto-con-espacio">ACUEDUCTO Y ALCANTARILLADO SAN ANTONIO DE ARANDA</p>
+    <p class="texto-con-espacio">Recibos de Agua</p></h1>
     <label class="file-btn">
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
       <span>Seleccionar Excel</span>
     </label>
     <button id="printBtn" disabled>Imprimir todos</button>
-    <span class="status" id="status">Cargue su archivo Excel para empezar.</span>
+    <button id="exportBtn" disabled>Exportar a Excel</button>
+    <button id="clearBtn" class="secondary" disabled>Vaciar lista</button>
+    <span class="status" id="status">Cargue su archivo Excel o agregue usuarios manualmente.</span>
   </header>
+
+  <details class="manual-entry no-print" id="manualEntry">
+    <summary>Agregar usuario manualmente</summary>
+    <form id="manualForm" autocomplete="off">
+      <div class="form-grid">
+        <label>
+          <span>Nombre</span>
+          <input type="text" id="mNombre" required>
+        </label>
+        <label>
+          <span>Fecha de inicio</span>
+          <input type="date" id="mFechaInicio" required>
+        </label>
+        <label>
+          <span>Fecha final</span>
+          <input type="date" id="mFechaFinal" required>
+        </label>
+        <label>
+          <span>Registro inicial (m³)</span>
+          <input type="number" id="mRegInicio" min="0" step="1" required>
+        </label>
+        <label>
+          <span>Registro final (m³)</span>
+          <input type="number" id="mRegFin" min="0" step="1" required>
+        </label>
+        <label>
+          <span>Multa</span>
+          <input type="number" id="mMulta" min="0" step="1" value="0">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Agregar</button>
+      </div>
+    </form>
+  </details>
 
   <main id="receiptsContainer" class="receipts"></main>
 
@@ -27,8 +65,10 @@
   <script src="js/excelReader.js"></script>
   <script src="js/receiptRenderer.js"></script>
   <script src="js/printer.js"></script>
+  <script src="js/excelExporter.js"></script>
+  <script src="js/manualEntry.js"></script>
 
-  <!-- 3) Orquestador (siempre al final) -->
+  <!-- 3) Orquestador (al final) -->
   <script src="js/app.js"></script>
 </body>
 </html>

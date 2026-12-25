@@ -204,3 +204,94 @@ body {
     margin: 6mm 10mm;
   }
 }
+
+/* ---------- Toolbar: botón secundario ---------- */
+.toolbar button.secondary {
+  background: #6c757d;
+}
+.toolbar button.secondary:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+/* ---------- Sección de entrada manual ---------- */
+.manual-entry {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.manual-entry summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  user-select: none;
+}
+
+.manual-entry[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #444;
+}
+
+.form-grid label span {
+  font-weight: 600;
+  font-size: 12px;
+  color: #555;
+}
+
+.form-grid input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-grid input:focus {
+  outline: 2px solid #0b6bcb;
+  border-color: #0b6bcb;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.form-actions button {
+  background: #0b6bcb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-actions button:hover {
+  background: #095aa8;
+}
+
+.texto-con-espacio {
+  margin-bottom: 32px;
+}

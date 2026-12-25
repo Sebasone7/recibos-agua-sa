@@ -11,15 +11,22 @@
   }
 
   function formatDate(value) {
-    if (value instanceof Date && !isNaN(value)) {
-      return value.toLocaleDateString('es-CO', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      });
-    }
-    return value == null ? '' : String(value);
+  if (value instanceof Date && !isNaN(value)) {
+    return value.toLocaleDateString('es-CO', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
   }
+  if (typeof value === 'string') {
+    // Formato ISO: YYYY-MM-DD (con o sin hora)
+    let m = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    // Ya viene en DD/MM/YYYY
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(value)) return value;
+  }
+  return value == null ? '' : String(value);
+}
 
   function pad(number, width) {
     return String(number).padStart(width, '0');
